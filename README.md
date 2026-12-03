@@ -19,7 +19,7 @@
 
 ## 二、LeetCode 练习记录
 
-截至 **2026 年 12 月 2 日**，按仓库中已保存的题解文件统计，共收录 **48 道 LeetCode 题目（29 道 Easy、19 道 Medium）**。题目列表与实际文件一一对应。
+截至 **2026 年 12 月 3 日**，按仓库中已保存的题解文件统计，共收录 **51 道 LeetCode 题目（30 道 Easy、21 道 Medium）**。题目列表与实际文件一一对应。
 
 不能仅凭题解文件存在判断是否独立掌握。
 
@@ -73,6 +73,9 @@
 | 304 | [二维区域和检索：矩阵不可变](https://leetcode.cn/problems/range-sum-query-2d-immutable/) | Medium | 二维前缀和、容斥原理、O(1) 矩形查询 | [leetcode_304.py](leetcode_304.py) |
 | 1109 | [航班预订统计](https://leetcode.cn/problems/corporate-flight-bookings/) | Medium | 闭区间差分、从下标 1 累加还原 | [leetcode_1109.py](leetcode_1109.py) |
 | 1094 | [拼车](https://leetcode.cn/problems/car-pooling/) | Medium | 左闭右开区间差分、从下标 0 累加、超载提前返回 | [leetcode_1094.py](leetcode_1094.py) |
+| 56 | [合并区间](https://leetcode.cn/problems/merge-intervals/) | Medium | 区间、排序、闭区间合并 | [leetcode_56.py](leetcode_56.py) |
+| 57 | [插入区间](https://leetcode.cn/problems/insert-interval/) | Medium | 区间、插入、复用合并 | [leetcode_57.py](leetcode_57.py) |
+| 228 | [汇总区间](https://leetcode.cn/problems/summary-ranges/) | Easy | 区间、连续段扫描 | [leetcode_228.py](leetcode_228.py) |
 
 题目来源：[LeetCode 中文站](https://leetcode.cn/)。
 
@@ -90,7 +93,7 @@
 - **堆与优先队列**基础阶段已完成，后续需要间隔复习。练习了最小堆、O(n) 的 `heapify()` 建堆、O(log n) 的入堆与出堆调整、Top K、负数模拟最大堆，以及字典计数和元组优先级。双堆中位数、手写堆的上浮与下沉、复杂优先级调度尚未系统学习。
 - **前缀和**已完成四道正式题。一维前缀和用初始 0 统一边界，在 `__init__()` 中一次预处理并保留对象状态，以额外空间换取 O(1) 区间查询。中心下标可以用 O(1) 额外空间动态维护左右区间和。统计子数组时，用字典保存历史前缀和频次，先查询再更新，并用 `{0: 1}` 记录初始状态。二维前缀和用独立的行列表、零边界与容斥原理实现 O(1) 矩形查询。
 - **差分数组**已完成基础练习和第 1109、1094 题。前缀和与差分的基础阶段已完成，后续安排间隔复习与综合应用。
-- **区间**已讲解分离、重叠、包含与端点相接，待独立实现第一道正式题。
+- **区间**已完成 3/5，已归档第 56、57、228 题。
 
 ## 三、Python 学习进度
 
@@ -206,7 +209,7 @@
 
 ## 四、当前学习路线
 
-现阶段以 Python 独立编程和算法训练为主。前缀和与差分基础已完成，下一步是区间专题。NumPy、Pandas、机器学习和大模型 API 保留为后续方向。
+现阶段以 Python 独立编程和算法训练为主。前缀和与差分基础已完成，目前正在学习区间专题。NumPy、Pandas、机器学习和大模型 API 保留为后续方向。
 
 | 阶段 | 学习重点 | 状态 |
 | ---- | ---- | ---- |
@@ -236,15 +239,15 @@
 
 ### 下一次学习断点
 
-区间专题已讲解分离、部分重叠、包含、端点相接及闭区间与左闭右开区间的重叠判断。下一次直接独立实现 **LeetCode 56「合并区间」**，已有测试框架。
+下次从 **LeetCode 435「无重叠区间」** 开始学习区间贪心。已读题，尚未实现。
 
 | 题号 | 题目 | 难度 | 状态 |
 | ---- | ---- | ---- | ---- |
-| 56 | 合并区间 | Medium | 已讲题意，待独立实现 |
-| 57 | 插入区间 | Medium | 未开始 |
-| 228 | 汇总区间 | Easy | 未开始 |
-| 435 | 无重叠区间 | Medium | 未开始，可衔接贪心 |
-| 452 | 用最少数量的箭引爆气球 | Medium | 未开始，可衔接贪心 |
+| 56 | 合并区间 | Medium | 已完成，经提示后自行实现 |
+| 57 | 插入区间 | Medium | 已完成，自行提出最终复用方案 |
+| 228 | 汇总区间 | Easy | 已完成，独立实现核心算法 |
+| 435 | 无重叠区间 | Medium | 已读题，尚未实现 |
+| 452 | 用最少数量的箭引爆气球 | Medium | 待学习 |
 
 ### 算法知识总目录
 
@@ -287,6 +290,8 @@ python-learning/
 ├── leetcode_21.py
 ├── leetcode_34.py
 ├── leetcode_35.py
+├── leetcode_56.py
+├── leetcode_57.py
 ├── leetcode_69.py
 ├── leetcode_100.py
 ├── leetcode_101.py
@@ -303,6 +308,7 @@ python-learning/
 ├── leetcode_215.py
 ├── leetcode_217.py
 ├── leetcode_226.py
+├── leetcode_228.py
 ├── leetcode_283.py
 ├── leetcode_303.py
 ├── leetcode_304.py
@@ -415,4 +421,4 @@ python leetcode_912.py
 
 **持续学习，独立思考，重视实践，记录每一次进步。**
 
-*学习进度最后更新：2026 年 12 月 2 日。*
+*学习进度最后更新：2026 年 12 月 3 日。*
